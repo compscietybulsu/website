@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SiteShell from "@/components/site/SiteShell";
 import SectionHead from "@/components/site/SectionHead";
-import Terminal from "@/components/site/Terminal";
+import HeroCollage from "@/components/site/HeroCollage";
 import LatestPosts from "@/components/site/LatestPosts";
 import HomeEvents from "@/components/site/HomeEvents";
 import ProjectCard from "@/components/site/ProjectCard";
@@ -37,7 +37,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <Terminal />
+          <HeroCollage />
         </div>
       </section>
 
