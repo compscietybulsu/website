@@ -39,7 +39,7 @@ function PartnersContent() {
           <h1 className="font-heading font-extrabold text-white text-3xl">Partners</h1>
           <Link
             href="/admin/partners/new"
-            className="rounded-full bg-gradient-to-r from-blue-500 to-green-400 text-white font-heading font-bold px-6 py-3 shadow-lg hover:opacity-90 transition-opacity"
+            className="btn btn-primary"
           >
             + Add Partner
           </Link>

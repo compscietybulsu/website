@@ -49,34 +49,28 @@ export default function EventDetailsPage() {
         )}
         {!event && !error && <div className="post glass skeleton" style={{ maxWidth: 760 }} />}
         {event && (
-          <article className="article">
-            <div className="meta">
-              <span className="date">{formatEventDates(event.start, event.end)}</span>
-              {event.location && <span className="tag">{event.location}</span>}
+          <article className="event-detail">
+            <Link className="event-detail-back" href="/events">← All events</Link>
+            <div className="event-detail-intro">
+              <div>
+                <p className="archive-kicker">CompSciety events / {event.startDate.getFullYear()}</p>
+                <h1>{plainText(event.title)}</h1>
+              </div>
+              <aside className="event-detail-facts" aria-label="Event details">
+                <div><span>Date</span><strong>{formatEventDates(event.start, event.end)}</strong></div>
+                {event.location && <div><span>Location</span><strong>{event.location}</strong></div>}
+                {event.link && <a className="btn btn-primary btn-sm" href={event.link} target="_blank" rel="noopener noreferrer">{event.link.includes("facebook.com") ? "View on Facebook ↗" : "Register / more info ↗"}</a>}
+                {today && event.startDate > today && <a className="btn btn-glass btn-sm" href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>}
+                <Link className="event-detail-calendar" href={`/events?date=${event.start}`}>Show on calendar →</Link>
+              </aside>
             </div>
-            <h1>{plainText(event.title)}</h1>
             {event.image && (
-              <div className="cover glass">
+              <div className="event-detail-image glass">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={event.image} alt="" />
               </div>
             )}
-            <div className="content">{plainText(event.content || event.description)}</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              {event.link && (
-                <a className="btn btn-primary btn-sm" href={event.link} target="_blank" rel="noopener noreferrer">
-                  {event.link.includes("facebook.com") ? "View on Facebook ↗" : "Register / more info"}
-                </a>
-              )}
-              {today && event.startDate > today && (
-                <a className="btn btn-glass btn-sm" href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer">
-                  Add to Google Calendar
-                </a>
-              )}
-              <Link className="btn btn-glass btn-sm" href={`/events?date=${event.start}`}>
-                Show on calendar
-              </Link>
-            </div>
+            {(event.content || event.description) && <div className="event-detail-about"><h2>About the event</h2><div>{plainText(event.content || event.description)}</div></div>}
           </article>
         )}
       </div>

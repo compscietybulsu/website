@@ -8,6 +8,8 @@ import { FOUNDING_YEAR } from "@/lib/content/site";
 import { MONTHS, MONTHS_SHORT, academicYear, googleCalendarUrl, parseDay, sameDay } from "@/lib/dates";
 import { LEARNING, SERVE, useEvents } from "@/lib/useEvents";
 import { useSearch, useToday } from "@/lib/useToday";
+import { excerpt, plainText } from "@/lib/text";
+import { formatEventDates } from "@/lib/eventUtils";
 
 const key = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 
@@ -79,6 +81,7 @@ function Calendar({ today, search, all: ALL, loading }) {
   const past = today ? ALL.filter((e) => e.endDate < today).reverse() : [];
   const years = [...new Set(past.map((e) => academicYear(e.startDate)))];
   const pastShown = past.filter((e) => ayPick === "all" || academicYear(e.startDate) === ayPick);
+  const calendarYears = [...new Set(pastShown.map((e) => e.startDate.getFullYear()))];
 
   const onGridKey = (e) => {
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
@@ -244,33 +247,34 @@ function Calendar({ today, search, all: ALL, loading }) {
         )}
       </section>
 
-      <section>
-        <div className="sub-head">
+      <section className="event-archive">
+        <div className="archive-header">
           <div>
-            <p className="kicker">archive</p>
-            <h2>Past events</h2>
-            <p>Everything we&apos;ve held since {FOUNDING_YEAR}, grouped by academic year.</p>
+            <p className="archive-kicker">The CompSciety archive</p>
+            <h2>Past events<span>.</span></h2>
+            <p>Browse events since {FOUNDING_YEAR} by calendar year or filter by academic year.</p>
           </div>
-          <div className="filters" role="group" aria-label="Academic year">
-            {["all", ...years].map((a) => (
-              <button key={a} type="button" className="chip-filter" aria-pressed={a === ayPick} onClick={() => setAyPick(a)}>
-                {a === "all" ? "All years" : `A.Y. ${a}`}
-                <span>{a === "all" ? past.length : past.filter((e) => academicYear(e.startDate) === a).length}</span>
-              </button>
-            ))}
-          </div>
+          <label className="archive-filter">
+            <span className="sr-only">Filter by academic year</span>
+            <select value={ayPick} onChange={(e) => setAyPick(e.target.value)}>
+              <option value="all">All years ({past.length})</option>
+              {years.map((year) => <option key={year} value={year}>A.Y. {year} ({past.filter((e) => academicYear(e.startDate) === year).length})</option>)}
+            </select>
+          </label>
         </div>
-        {!loading && !past.length && (
-          <div className="empty glass">
-            <b>No past events yet</b>
-            <span>Events added in the admin panel show up here once they&apos;re done.</span>
-          </div>
-        )}
-        <div className="evs two">
-          {pastShown.map((e) => (
-            <EventCard key={e.id} event={e} today={today} onShowOnCalendar={showOnCalendar} />
-          ))}
-        </div>
+        {!loading && !past.length && <div className="empty glass"><b>No past events yet</b><span>Check back after our next event.</span></div>}
+        {loading && <div className="empty glass"><b>Loading events…</b></div>}
+        {calendarYears.map((year) => {
+          const events = pastShown.filter((e) => e.startDate.getFullYear() === year);
+          return <div className="archive-year" key={year}>
+            <div className="archive-year-heading"><h3>{year}</h3><span>Events</span><i /><span>{events.length} {events.length === 1 ? "event" : "events"}</span></div>
+            <div className="archive-list">{events.map((event) => <article className="archive-row" key={event.id}>
+              <div className="archive-date" aria-label={formatEventDates(event.start, event.end)}><span>{MONTHS_SHORT[event.startDate.getMonth()]}</span><b>{event.startDate.getDate()}</b><small>{event.end !== event.start ? `– ${formatEventDates(event.end)}` : ""}</small></div>
+              <div className="archive-row-content"><span>{event.kind === "event" ? "General event" : event.kind}</span><h4><Link href={event.href}>{plainText(event.title)}</Link></h4>{event.summary && <p>{excerpt(event.summary, 180)}</p>}<button type="button" onClick={() => showOnCalendar(event)}>Show on calendar</button></div>
+              <Link className="archive-arrow" href={event.href} aria-label={`View ${plainText(event.title)}`}><span aria-hidden="true">↗</span></Link>
+            </article>)}</div>
+          </div>;
+        })}
       </section>
     </>
   );

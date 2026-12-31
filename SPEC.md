@@ -169,11 +169,13 @@ components; announcements reuse the blogs API as a stand-in (see §4).
 | Route | File | Status |
 |---|---|---|
 | `/` | `app/page.js` | Live — Hero, Announcements, Partners, About, Footer |
-| `/about` | `app/about/page.js` | Live — Intro, Mission/Vision, Advisers, Officers, Executives, Committees |
+| `/about` | `app/about/page.js` | Live — Intro, Mission/Vision, Advisers, Officers with digital IDs, Executives, Committees |
+| `/officers/:slug` | `app/officers/[slug]/page.js` | Public A.Y. 2026–27 officer profiles linked from the portrait gallery and individual QR codes. The adviser is excluded. |
+| `/id` | `app/id/page.js` | Public officer roster with two-sided digital IDs and a pack reveal. Supports reduced motion. |
 | `/blog` | `app/blog/page.js` | Live — paginated list from `GET /api/blogs` |
 | `/blog/:id` | `app/blog/[id]/page.js` | Live — single post from `GET /api/blogs/:id` |
-| `/events` | `app/events/page.js` | Planned — public list of events |
-| `/events/:id` | `app/events/[id]/page.js` | Planned — single event detail |
+| `/events` | `app/events/page.js` | Calendar and past events grouped by calendar year with an academic-year filter |
+| `/events/:id` | `app/events/[id]/page.js` | Event details with calendar links |
 | `/datacamp` | `app/datacamp/page.js` | Live — DataCamp Donates scholarship information |
 | `/contact` | — | **No standalone page.** Nav/Footer "Contact" links anchor to `#site-footer`, which has a "Contact Us" block — no 404. Issue #10 closed via unlink. |
 | `/admin` | `app/admin/page.js` | Live — login form, posts to `/api/auth/login` |

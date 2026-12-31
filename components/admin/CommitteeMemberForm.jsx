@@ -83,7 +83,7 @@ export default function CommitteeMemberForm({ initialData, memberId }) {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-full bg-gradient-to-r from-blue-500 to-green-400 text-white font-heading font-bold px-8 py-3 shadow-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="btn btn-primary"
         >
           {saving ? "Saving..." : memberId ? "Update Member" : "Add Member"}
         </button>

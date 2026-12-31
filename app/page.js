@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Send } from "lucide-react";
 import SiteShell from "@/components/site/SiteShell";
 import SectionHead from "@/components/site/SectionHead";
 import HeroCollage from "@/components/site/HeroCollage";
@@ -23,17 +24,17 @@ export default function Home() {
           <div>
             <p className="hero-tag">CompSciety</p>
             <h1>
-              Where <span className="grad-text">CSters</span> code, create, and connect.
+              Where <span className="hero-word">CSters</span> code, create, and connect.
             </h1>
             <p className="lede">
-              CompSciety brings together Bulacan State University&apos;s brightest minds in technology. As a recognized student organization, we run workshops, competitions and partnerships that help every BulSUan, from any college, grow into a future-ready innovator.
+              Join BulSU students from every college for workshops, competitions and hands-on projects.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href={SIGNUP_FORM} target="_blank" rel="noopener noreferrer">
-                Connect with us <span aria-hidden="true">→</span>
+                Connect with us <ArrowRight aria-hidden="true" />
               </a>
               <Link className="btn btn-glass" href="/get-involved">
-                Find your path
+                Explore paths <ArrowUpRight aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -45,15 +46,20 @@ export default function Home() {
 
       <section className="band t2">
         <div className="wrap">
-          <SectionHead kicker="blog" title="Latest from CompSciety" sub="Wins, explainers and announcements from the org." href="/blog" cta="Read the blog" />
-          <LatestPosts />
+          <div className="head agenda-head">
+            <h2>Events</h2>
+            <Link href="/events" className="btn btn-glass btn-sm">
+              All events <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+          <HomeEvents />
         </div>
       </section>
 
       <section className="band t1">
         <div className="wrap">
-          <SectionHead kicker="events" title="What we've been up to" sub="What's next, and what we've done lately." href="/events" cta="All events" />
-          <HomeEvents />
+          <SectionHead kicker="blog" title="Latest from CompSciety" sub="Wins, explainers and announcements from the org." href="/blog" cta="Read the blog" />
+          <LatestPosts />
         </div>
       </section>
 
@@ -147,7 +153,7 @@ export default function Home() {
           <PartnersReel />
           <div className="partners-foot">
             <span>
-              Want your logo here? Partner with us to reach CS students and tech enthusiasts across BulSU, co-host workshops and hackathons, mentor future developers, or offer perks to
+              Host a workshop, mentor students or sponsor an event.
               our members.
             </span>
             <Link className="link" href="/contact">
@@ -157,41 +163,22 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band t2">
+      <section className="band t2 feedback-band">
         <div className="wrap">
-          <div className="suggest-prev glass spot">
-            <BoxArt />
+          <div className="feedback-panel">
+            <span className="feedback-icon" aria-hidden="true">
+              <Send size={36} strokeWidth={1.5} />
+            </span>
             <div>
-              <p className="kicker">suggestion box</p>
-              <h2 style={{ marginTop: 8 }}>Got an idea? Drop it in the box.</h2>
-              <p>Event ideas, website bugs or a shout-out for an officer. You can stay anonymous.</p>
+              <h2>Got an idea, <span className="hero-word">CSters</span>?</h2>
+              <p>You can stay anonymous.</p>
             </div>
             <Link className="btn btn-primary" href="/contact">
-              Write a note
+              Share an idea <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
     </SiteShell>
-  );
-}
-
-function BoxArt() {
-  return (
-    <svg className="box-art" viewBox="0 0 120 100" aria-hidden="true">
-      <defs>
-        <linearGradient id="box-grad" x1="0" x2="1">
-          <stop offset="0" stopColor="#3b82f6" />
-          <stop offset="1" stopColor="#4ade80" />
-        </linearGradient>
-      </defs>
-      <rect x="14" y="34" width="92" height="60" rx="10" fill="url(#box-grad)" opacity=".9" />
-      <path d="M14 44 30 20h60l16 24z" fill="#0d3320" stroke="url(#box-grad)" strokeWidth="2" />
-      <rect x="42" y="27" width="36" height="6" rx="3" fill="#020b07" />
-      <rect x="48" y="8" width="24" height="22" rx="3" fill="#eef6f1" transform="rotate(-8 60 19)" />
-      <text x="60" y="72" textAnchor="middle" fontFamily="monospace" fontSize="11" fill="#fff">
-        ideas.txt
-      </text>
-    </svg>
   );
 }

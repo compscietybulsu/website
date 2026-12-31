@@ -19,6 +19,7 @@ const COLUMNS = [
   {
     title: "Members",
     links: [
+      { label: "Digital ID", href: "/id" },
       { label: "Get involved", href: "/get-involved" },
       { label: "Sign-up form", href: SIGNUP_FORM, external: true },
       { label: "Open positions", href: "/about#openings" },

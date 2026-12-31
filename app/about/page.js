@@ -3,7 +3,6 @@ import PageHero from "@/components/site/PageHero";
 import OrgChart from "@/components/site/OrgChart";
 import OpenPositions from "@/components/site/OpenPositions";
 import { ABOUT_PARAGRAPH, MISSION_VISION } from "@/lib/aboutContent";
-import { ACADEMIC_YEAR } from "@/lib/content/org";
 import { VALUES } from "@/lib/content/site";
 import HowWeBegan from "@/components/site/HowWeBegan";
 
@@ -53,14 +52,7 @@ export default function AboutPage() {
           ))}
         </section>
 
-        <section>
-          <div className="sub-head">
-            <div>
-              <p className="kicker">organizational chart</p>
-              <h2>Officers, A.Y. {ACADEMIC_YEAR}</h2>
-              <p>From our adviser and President down to every committee. Tap a committee to see its full roster.</p>
-            </div>
-          </div>
+        <section id="officers">
           <OrgChart />
         </section>
 

@@ -1,11 +1,24 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { ChevronRight, LayoutGrid, Network } from "lucide-react";
+import Link from "next/link";
+import OfficerPortrait from "./OfficerPortrait";
+import { profileFor } from "@/lib/officerProfiles";
 import Avatar from "./Avatar";
+import { CardPreview } from "./DigitalId";
 import Modal from "./Modal";
-import { ADVISER, APPLY_URL } from "@/lib/content/org";
+import { ACADEMIC_YEAR, ADVISER, APPLY_URL } from "@/lib/content/org";
 import { CONTACT_EMAIL } from "@/lib/content/site";
 import { useOrg } from "@/lib/useOrg";
+
+function Action({ children = "View profile" }) {
+  return (
+    <span className="org-action">
+      {children} <ChevronRight size={16} aria-hidden="true" />
+    </span>
+  );
+}
 
 function Node({ person, top = false, onOpen }) {
   return (
@@ -20,6 +33,7 @@ function Node({ person, top = false, onOpen }) {
       <div>
         <span className="role">{person.role}</span>
         <b>{person.name}</b>
+        <Action>{person === ADVISER ? "View profile" : "View profile & ID"}</Action>
       </div>
     </button>
   );
@@ -33,6 +47,7 @@ function contactHref(person) {
 }
 
 function Profile({ person, committee, onBack }) {
+  const profile = profileFor(person);
   const first = person.name.split(" ")[0];
   return (
     <div className="roster profile">
@@ -53,7 +68,9 @@ function Profile({ person, committee, onBack }) {
           <p>{person.role}</p>
         </div>
       </div>
+      {!/adviser/i.test(person.role) && <CardPreview person={person} />}
       <div className="profile-contact">
+        {profile && <Link href={`/officers/${profile.slug}`} className="btn btn-glass btn-sm">Open profile ↗</Link>}
         <a className="btn btn-primary btn-sm" href={contactHref(person)}>
           Email {first}
         </a>
@@ -88,6 +105,7 @@ function CommitteeCard({ committee, onOpen }) {
         </span>
         {open > 0 && <span className="open-badge">{open} open</span>}
       </div>
+      <Action>View roster</Action>
     </button>
   );
 }
@@ -106,6 +124,7 @@ function Roster({ committee, onPerson }) {
           <div>
             <b>{committee.head.name}</b>
             <span>{committee.head.role}</span>
+            <Action>View profile & ID</Action>
           </div>
         </button>
         {committee.team.map((m, i) =>
@@ -115,6 +134,7 @@ function Roster({ committee, onPerson }) {
               <div>
                 <b>{m.name}</b>
                 <span>{m.role}</span>
+                <Action>View profile & ID</Action>
               </div>
             </button>
           ) : (
@@ -142,13 +162,24 @@ export default function OrgChart() {
     { id: "external", label: "External Affairs", vp: EXECUTIVES.externalVp },
   ];
   // { committee } shows a roster; { person, committee? } shows one officer's profile.
+  const [chart, setChart] = useState(false);
   const [open, setOpen] = useState(null);
   const close = useCallback(() => setOpen(null), []);
   const openCommittee = (c) => setOpen({ committee: c });
   const live = open?.committee && (COMMITTEES.find((c) => c.id === open.committee.id) ?? open.committee);
   return (
     <>
-      <div className="tree">
+      <div className="officer-heading">
+        <div>
+          <p className="kicker">A.Y. {ACADEMIC_YEAR}</p>
+          <h2>Meet the officers<span>.</span></h2>
+        </div>
+        <div role="group" className="officer-switch" aria-label="Officer layout">
+          <button type="button" aria-pressed={!chart} onClick={() => setChart(false)}><LayoutGrid size={16} />Gallery</button>
+          <button type="button" aria-pressed={chart} onClick={() => setChart(true)}><Network size={16} />Org chart</button>
+        </div>
+      </div>
+      {chart ? <div className="tree">
         <Node person={ADVISER} onOpen={setOpen} />
         <div className="vline" />
         <Node person={EXECUTIVES.president} top onOpen={setOpen} />
@@ -163,7 +194,22 @@ export default function OrgChart() {
             </div>
           ))}
         </div>
-      </div>
+      </div> : (
+        <>
+          <div className="executive-gallery">
+            {Object.values(EXECUTIVES).map(person => (
+              <button className="officer-tile" key={person.role} type="button" aria-haspopup="dialog" onClick={() => setOpen({ person })}>
+                <span className="officer-photo"><OfficerPortrait person={person} /></span>
+                <b>{person.name}</b>
+                <span>{person.role}</span>
+                <Action>View profile & ID</Action>
+              </button>
+            ))}
+          </div>
+          <div className="adviser-row"><Node person={ADVISER} onOpen={setOpen} /></div>
+        </>
+      )}
+      <h3 className="committee-title">Committees</h3>
       <div className="branches">
         {BRANCHES.map((b) => (
           <div key={b.id} className="branch glass">
@@ -180,7 +226,7 @@ export default function OrgChart() {
         ))}
       </div>
       {open && (
-        <Modal labelledBy="roster-title" onClose={close}>
+        <Modal view={open.person || open.committee} labelledBy="roster-title" onClose={close}>
           {open.person ? (
             <Profile person={open.person} committee={live} onBack={live ? () => openCommittee(live) : null} />
           ) : (

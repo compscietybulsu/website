@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020806;
+  --background: #050b09;
   --foreground: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-geist);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 }
 
 .font-heading {
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -29,12 +29,12 @@ html {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #020806;
+  background: #050b09;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1a4d2e;
+  background: #274537;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2d6b45;
+  background: #426651;
 }

@@ -1,6 +1,10 @@
 "use client";
 
-import EventCard from "./EventCard";
+import Link from "next/link";
+import { ArrowUpRight, CalendarDays, CalendarPlus } from "lucide-react";
+import { Status } from "./EventCard";
+import { formatEventDates } from "@/lib/eventUtils";
+import { googleCalendarUrl } from "@/lib/dates";
 import { useEvents } from "@/lib/useEvents";
 import { useToday } from "@/lib/useToday";
 
@@ -21,10 +25,33 @@ export default function HomeEvents({ count = 4 }) {
     );
   }
   return (
-    <div className="evs two">
-      {list.map((e) => (
-        <EventCard key={e.id} event={e} today={today} />
-      ))}
-    </div>
+    <ul className="home-agenda">
+      {list.map(event => {
+        const date = formatEventDates(event.start, event.end);
+        const title = event.title.normalize("NFKC");
+        return (
+          <li key={event.id}>
+            <Link className="agenda-date" href={`/events?date=${event.start}`}
+              aria-label={`Show ${title} on the calendar, ${date}`} title="Show on calendar">
+              <CalendarDays size={17} aria-hidden="true" /> {date}
+            </Link>
+            <div className="agenda-title">
+              <Status event={event} today={today} />
+              <h3>
+                <Link href={event.href}>
+                  {title}
+                  <span className="agenda-arrow" aria-hidden="true"><ArrowUpRight size={20} /></span>
+                </Link>
+              </h3>
+            </div>
+            {today && event.startDate > today && (
+              <a className="agenda-save" href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer">
+                <CalendarPlus size={16} aria-hidden="true" /> Add to Google Calendar
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

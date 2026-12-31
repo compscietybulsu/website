@@ -61,7 +61,7 @@ export default function AdminLoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-full bg-gradient-to-r from-blue-500 to-green-400 text-white font-heading font-bold py-3 shadow-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="w-full btn btn-primary"
         >
           {loading ? "Logging in..." : "Log In"}
         </button>

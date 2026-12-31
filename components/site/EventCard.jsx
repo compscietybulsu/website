@@ -5,7 +5,7 @@ import { MONTHS_SHORT, googleCalendarUrl, relative } from "@/lib/dates";
 import { SERVE } from "@/lib/useEvents";
 import { KIND_META } from "@/lib/eventUtils";
 
-function Status({ event, today }) {
+export function Status({ event, today }) {
   const s = event.startDate;
   if (!today) return <span className="status" />;
   if (event.status === "ongoing") return <span className="status now">happening now</span>;

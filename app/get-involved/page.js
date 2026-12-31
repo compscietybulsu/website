@@ -25,7 +25,7 @@ export default function GetInvolvedPage() {
           <h1>Get involved</h1>
           <p>
             Open to every BulSUan, from any college or department. Pick a path, sign up, then apply for an{" "}
-            <Link href="/about#openings" style={{ color: "var(--green-soft)" }}>
+            <Link href="/about#openings" style={{ color: "var(--accent-soft)" }}>
               open committee role
             </Link>
             .
